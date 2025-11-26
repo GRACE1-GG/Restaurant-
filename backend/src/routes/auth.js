@@ -15,10 +15,31 @@ router.post('/register', [
   const { username, email, password, role } = req.body;
   const hashed = await bcrypt.hash(password, 10);
   try {
+    console.log('Register attempt:', { username, email, role });
     const user = await User.create({ username, email, password: hashed, role });
     res.json({ id: user.id, username: user.username, email: user.email });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    // Log full error for debugging (will be visible in server terminal)
+    console.error('Register error:', err && err.stack ? err.stack : err);
+    // Additional diagnostics for Sequelize errors
+    try {
+      console.error('Error name:', err && err.name);
+      console.error('Error message:', err && err.message);
+      console.error('Error original:', err && err.original);
+      console.error('Error parent:', err && err.parent);
+      console.error('Error sql:', err && err.sql);
+    } catch (logErr) {
+      console.error('Failed to log additional error details', logErr);
+    }
+    // Handle common Sequelize errors with clearer status codes/messages
+    if (err && err.name === 'SequelizeUniqueConstraintError') {
+      const field = err.errors && err.errors[0] && err.errors[0].path;
+      return res.status(400).json({ message: `${field || 'Field'} already in use`, details: err.errors });
+    }
+    if (err && err.name === 'SequelizeDatabaseError') {
+      return res.status(500).json({ message: 'Database error', details: err.message });
+    }
+    res.status(500).json({ message: err && err.message ? err.message : 'Server error' });
   }
 });
 

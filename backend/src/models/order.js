@@ -8,6 +8,6 @@ module.exports = (sequelize) => {
     status: { type: DataTypes.ENUM('pending', 'in_progress', 'completed', 'cancelled'), defaultValue: 'pending' },
     total_amount: { type: DataTypes.DECIMAL(10, 2), defaultValue: 0 },
     created_at: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
-  }, { timestamps: false });
+  }, { timestamps: false, tableName: 'orders' });
   return Order;
 };

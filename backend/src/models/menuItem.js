@@ -10,6 +10,6 @@ module.exports = (sequelize) => {
     image_url: { type: DataTypes.STRING },
     available: { type: DataTypes.BOOLEAN, defaultValue: true },
     inventory_id: { type: DataTypes.INTEGER, allowNull: true },
-  });
+  }, { timestamps: false, tableName: 'menu_items' });
   return MenuItem;
 };

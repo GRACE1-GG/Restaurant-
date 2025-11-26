@@ -1,0 +1,14 @@
+{
+  // Disable automatic downloading of JSON schemas (helps when offline or schemastore.org is blocked)
+  "json.schemaDownload.enable": false
+  ,
+  // Ignore unknown at-rules like @tailwind / @apply which are provided by PostCSS/Tailwind
+  "css.lint.unknownAtRules": "ignore",
+  "scss.lint.unknownAtRules": "ignore",
+  "less.lint.unknownAtRules": "ignore",
+  // Treat .css files as PostCSS so Tailwind directives are recognized by some extensions
+  "files.associations": {
+    "*.css": "postcss"
+  }
+}
+

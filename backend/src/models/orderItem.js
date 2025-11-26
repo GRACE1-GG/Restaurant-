@@ -7,6 +7,6 @@ module.exports = (sequelize) => {
     menu_item_id: { type: DataTypes.INTEGER },
     quantity: { type: DataTypes.INTEGER, defaultValue: 1 },
     price: { type: DataTypes.DECIMAL(10,2), defaultValue: 0 },
-  }, { timestamps: false });
+  }, { timestamps: false, tableName: 'order_items' });
   return OrderItem;
 };

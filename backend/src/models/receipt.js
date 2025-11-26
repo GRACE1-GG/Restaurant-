@@ -7,6 +7,6 @@ module.exports = (sequelize) => {
     receipt_number: { type: DataTypes.STRING },
     payment_method: { type: DataTypes.STRING },
     created_at: { type: DataTypes.DATE, defaultValue: DataTypes.NOW },
-  }, { timestamps: false });
+  }, { timestamps: false, tableName: 'receipts' });
   return Receipt;
 };

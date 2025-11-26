@@ -2,11 +2,16 @@
   "name": "restaurant-hotel-management",
   "private": true,
   "scripts": {
-    "install-all": "pnpm -w install"
+    "install-all": "pnpm -w install",
+    "dev:backend": "pnpm --filter ./backend dev",
+    "dev:frontend": "pnpm --filter ./frontend dev",
+    "dev": "concurrently -k \"pnpm --filter ./backend dev\" \"pnpm --filter ./frontend dev\"",
+    "start": "pnpm -w -r start"
   },
   "devDependencies": {
-    "autoprefixer": "^10.4.21",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.16"
+    "autoprefixer": "^10.4.14",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.4.28",
+    "tailwindcss": "^3.4.14"
   }
 }

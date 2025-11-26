@@ -9,6 +9,12 @@ const sequelize = new Sequelize(
     host: process.env.DB_HOST || 'localhost',
     dialect: 'mysql',
     logging: false,
+    define: {
+      // Our SQL schema uses explicit columns and does not include Sequelize's
+      // automatic `createdAt`/`updatedAt` timestamp columns, so disable them
+      // globally to match the existing schema.
+      timestamps: false,
+    },
   }
 );
 
